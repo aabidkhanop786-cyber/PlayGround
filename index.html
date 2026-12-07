@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101622" />
+  <title>Afterglow — A Little Room to Breathe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="A cozy apartment game. Use the joystick or WASD to move around."></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Afterglow home"><span class="brand-mark">✦</span><span>AFTERGLOW</span></a>
+      <div class="chapter"><span class="live-dot"></span><span>YOUR LITTLE HAVEN</span><i></i><span id="clock">8:42 PM</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" aria-label="Toggle sound" title="Sound">♫</button>
+        <button class="icon-button" id="helpButton" aria-label="Show controls" title="Controls">?</button>
+      </div>
+    </header>
+
+    <section class="mission-card" aria-live="polite">
+      <div class="eyebrow">TONIGHT'S PLAN</div>
+      <div class="mission-title" id="missionTitle">Make yourself at home</div>
+      <div class="mission-subtitle" id="missionSubtitle">Wander, unwind, and enjoy the evening.</div>
+      <div class="progress-track"><span id="progressFill"></span></div>
+      <div class="progress-copy"><span id="progressText">0 of 3 moments</span><span>✦ <b id="sparkCount">0</b></span></div>
+    </section>
+
+    <div class="location-pill"><span>⌂</span> THE SUNSET SUITE <i>•</i> <span id="viewName">ISOMETRIC VIEW</span></div>
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <section class="right-controls" aria-label="Camera controls">
+      <button class="round-control" id="cameraButton" aria-label="Change camera view"><span class="camera-glyph">◉</span><small>VIEW</small></button>
+      <div class="zoom-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button></div>
+    </section>
+
+    <section class="bottom-left">
+      <div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>or arrows to move</span></div>
+      <div class="desktop-tip">Explore the room · Find little moments together</div>
+    </section>
+
+    <section class="touch-controls" aria-label="Touch controls">
+      <div class="joystick" id="joystick" aria-label="Movement joystick"><div class="joy-ring"></div><div class="joy-stick" id="joyStick"><span></span></div><div class="joy-label">MOVE</div></div>
+      <div class="action-stack"><button class="action-button interact-button" id="interactButton"><span>✦</span><small>INTERACT</small></button><button class="action-button emote-button" id="emoteButton"><span>♡</span><small>EMOTE</small></button></div>
+    </section>
+
+    <aside class="interaction-prompt" id="prompt"><span class="prompt-key">E</span><span id="promptText">Interact</span><span class="prompt-arrow">↗</span></aside>
+    <div class="compass"><span class="compass-n">N</span><span class="compass-needle"></span></div>
+    <div class="vignette"></div>
+  </main>
+
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <section class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button id="closeHelp" class="close-help" aria-label="Close">×</button>
+      <div class="eyebrow">A MOMENT FOR YOU</div><h1 id="helpTitle">Welcome to the suite.</h1>
+      <p>This is a gentle, non-explicit little world about slowing down and sharing a cozy evening. Explore together, make a cup of tea, and discover small ways to connect.</p>
+      <div class="help-grid"><div><b>MOVE</b><span>WASD / arrow keys / joystick</span></div><div><b>LOOK AROUND</b><span>Change view or drag the scene</span></div><div><b>INTERACT</b><span>Walk near something and press E</span></div><div><b>MAKE A MOMENT</b><span>Use ♡ for a friendly emote</span></div></div>
+      <button class="start-button" id="gotIt">LET'S SETTLE IN <span>→</span></button>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
