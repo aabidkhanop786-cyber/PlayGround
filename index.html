@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#171a1d" />
+  <title>Hex &amp; Horizon — A Spellbound Frontier</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="3D spellbound frontier game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>HEX &amp; HORIZON</strong><small>THE SPELLBOUND FRONTIER</small></div></div>
+      <div class="chapter"><span>CHAPTER I</span><b>THE LAST WAYSTATION</b></div>
+      <button class="sound-toggle" id="sound-toggle" aria-label="Toggle ambient sound">♫ <span> SOUND</span></button>
+    </header>
+    <section class="mission-card" id="mission-card">
+      <div class="eyebrow"><i></i> FIELD JOURNAL <span>01 / 04</span></div>
+      <h1>The Starfall<br><em>Dispatch</em></h1>
+      <p>Five old sigils have awakened across the frontier. Find them before the hollow riders do.</p>
+      <div class="mission-progress"><div class="progress-track"><i id="progress-fill"></i></div><b id="sigil-count">0 <small>/ 5 SIGILS</small></b></div>
+      <div class="journal-note">“The land remembers every promise.”</div>
+    </section>
+    <div class="location"><span class="location-dot"></span><div><small>NOW RIDING THROUGH</small><b id="location-name">THE GILDED PRAIRIE</b></div></div>
+    <section class="bottom-hud">
+      <div class="status-row"><div class="health-wrap"><span>VITALITY</span><div class="health-track"><i id="health-fill"></i></div></div><div class="ammo"><span>✦</span><b id="spell-count">∞</b><small>ARCANE CHARGE</small></div></div>
+      <div class="controls-hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><span><kbd>SHIFT</kbd> GALLOP</span><span><kbd>E</kbd> MOUNT</span><span><kbd>F</kbd> SPELL</span></div>
+    </section>
+    <div class="center-message" id="center-message"><span>✦</span><b>THE FRONTIER IS LISTENING</b><small>Collect the scattered sigils</small></div>
+    <div class="reticle" id="reticle">+</div>
+    <div class="spell-toast" id="spell-toast"></div>
+    <button class="mobile-spell" id="mobile-spell" aria-label="Cast spell">✦</button>
+    <div class="intro" id="intro">
+      <div class="intro-stamp">✦ &nbsp; EST. 1897 &nbsp; ✦</div>
+      <p class="intro-overline">AN UNTAMED FRONTIER. AN UNFINISHED SPELL.</p>
+      <h2>HEX <i>&amp;</i><br>HORIZON</h2>
+      <p class="intro-copy">The old magic never left the West.<br>It was only waiting for a rider.</p>
+      <button id="start-button">RIDE INTO THE UNKNOWN <span>→</span></button>
+      <small>W A S D to ride &nbsp; · &nbsp; F to cast &nbsp; · &nbsp; Find the five sigils</small>
+    </div>
+    <div class="completion" id="completion"><div class="completion-card"><span>✦ &nbsp; DISPATCH COMPLETE &nbsp; ✦</span><h2>The stars<br>remember you.</h2><p>You restored the five sigils. But beyond the ridge, another light answers.</p><button id="continue-button">RIDE ON</button></div></div>
+    <div class="loading" id="loading"><div class="loader-mark">✦</div><span>THE PRAIRIE IS WAKING</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
